@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>TTN Bot — обкладинка портфоліо</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1200px; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #0f1419; color: #e8edf2;
+         display: grid; grid-template-columns: 700px 1fr; gap: 56px; padding: 80px 80px 70px; overflow: hidden; }
+  .tag { display: inline-flex; gap: 10px; align-items: center; font-size: 22px; color: #ff6a3d; font-weight: 600; letter-spacing: .02em; }
+  .tag i { width: 12px; height: 12px; border-radius: 50%; background: #ff6a3d; display: inline-block; }
+  h1 { font-size: 66px; line-height: 1.06; margin: 22px 0 22px; font-weight: 700; letter-spacing: -.01em; }
+  .lead { font-size: 27px; line-height: 1.45; color: #aab6c2; margin-bottom: 40px; }
+  ul { list-style: none; display: grid; gap: 22px; }
+  li { font-size: 25px; line-height: 1.38; padding-left: 40px; position: relative; color: #dfe6ec; }
+  li::before { content: ""; position: absolute; left: 0; top: 11px; width: 18px; height: 18px; border-radius: 5px; background: #1f6f43; }
+  li b { color: #fff; }
+  .stack { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .stack span { font-size: 21px; padding: 8px 16px; border: 1px solid #2c3742; border-radius: 999px; color: #c4ced8; }
+  .note { margin-top: 30px; font-size: 19px; color: #7d8a96; }
+
+  .phone { background: #17212b; border-radius: 28px; border: 1px solid #243140; display: flex; flex-direction: column; overflow: hidden; height: 1050px; }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 22px 28px; background: #1d2a37; border-bottom: 1px solid #243140; }
+  .ava { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg,#ff6a3d,#e8473a); display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+  .bar b { font-size: 25px; display: block; } .bar small { font-size: 18px; color: #6f8396; }
+  .chat { padding: 28px; display: flex; flex-direction: column; gap: 20px; flex: 1;
+          background: #0e1621; }
+  .msg { max-width: 82%; padding: 16px 20px; border-radius: 18px; font-size: 21px; line-height: 1.42; white-space: pre-wrap; }
+  .me { align-self: flex-end; background: #2b5278; border-bottom-right-radius: 6px; }
+  .bot { align-self: flex-start; background: #182533; border-bottom-left-radius: 6px; max-width: 92%; }
+  .bot code { font-family: Consolas, monospace; font-size: 16px; color: #8fb3d1; }
+  .ok { color: #6fd08c; } .warn { color: #f2c14e; }
+  .file { align-self: flex-start; display: flex; gap: 16px; align-items: center; background: #182533; padding: 14px 20px; border-radius: 18px; font-size: 20px; }
+  .file .ic { width: 50px; height: 50px; border-radius: 12px; background: #1f6f43; display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+  .file small { display: block; color: #6f8396; font-size: 17px; }
+</style></head>
+<body>
+  <section>
+    <div class="tag"><i></i>Telegram-бот · Нова Пошта · Python</div>
+    <h1>Бот ТТН Нової Пошти: з тексту клієнта — в реєстр</h1>
+    <p class="lead">Менеджер пересилає боту дані отримувача як є, а бот сам розбирає текст, знаходить місто й відділення в довіднику НП і веде реєстр відправлень з вивантаженням в Excel.</p>
+    <ul>
+      <li><b>Розбір довільного тексту:</b> ПІБ, місто, № відділення, телефон (→ 380…), вага, оціночна вартість — у будь-якому порядку</li>
+      <li><b>Перевірка даних:</b> бот називає, чого саме бракує, замість «помилка»</li>
+      <li><b>API Нової Пошти:</b> getCities → CityRef, getWarehouses → WarehouseRef, орієнтовна ціна доставки</li>
+      <li><b>Реєстр:</b> команда /registry віддає Excel-файл</li>
+    </ul>
+    <div class="stack"><span>Python 3.12</span><span>aiogram 3</span><span>aiohttp</span><span>API НП</span><span>openpyxl</span><span>Docker · Fly.io</span></div>
+    <p class="note">Відповіді бота — з реального прогону в режимі демо-довідника НП (друга скорочена); номери ТТН — демонстраційні.</p>
+  </section>
+
+  <section class="phone">
+    <div class="bar"><div class="ava">НП</div><div><b>ТТН Нової Пошти</b><small>бот</small></div></div>
+    <div class="chat">
+      <div class="msg me">Шевченко Тарас
+Київ 23
+0501234567
+2000 (оціночна вартість)
+10кг</div>
+      <div class="msg bot">📦 <b>Розпізнано:</b>
+• Отримувач: Шевченко Тарас
+• Місто: Київ
+• Відділення: №23
+• Телефон: 380501234567
+• Вага: 10.0 кг
+• Оцін. вартість: 2000.0 грн
+
+<span class="ok">✅ <b>Знайдено в довіднику НП:</b></span>
+• Місто: Київ
+  <code>CityRef=db5c88e0-391c-11dd-90d9-001a92567626</code>
+• Відділення №23: вул. Здолбунівська, 7-Д
+
+🧾 ТТН: <b>DEMO-44482</b>  (у реєстрі: 1)</div>
+      <div class="msg me">Бондар Ігор
+Одеса 12
+4кг</div>
+      <div class="msg bot">📦 <b>Розпізнано:</b> Бондар Ігор · Одеса · №12 · 4.0 кг
+<span class="warn">⚠️ Бракує: телефон</span></div>
+      <div class="msg me">/registry</div>
+      <div class="file"><div class="ic">XLSX</div><div>registry_20261126_1009.xlsx<small>Реєстр: 2 ТТН</small></div></div>
+    </div>
+  </section>
+</body></html>

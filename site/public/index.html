@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бот ТТН Нової Пошти — демо</title>
+<meta name="description" content="Telegram-бот: розбирає дані отримувача з тексту, шукає місто й відділення через API Нової Пошти, веде реєстр і вивантажує Excel.">
+<style>
+  :root { --bg: #0f1419; --fg: #e8edf2; --muted: #aab6c2; --line: #243140; --accent: #ff6a3d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
+  figure { margin: 0 auto 28px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 0 0 18px 18px; }
+  figure + figure img { border-radius: 18px; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  h2 { font-size: 26px; margin: 36px 0 12px; }
+  p, li { font-size: 18px; color: var(--muted); }
+  ul { padding-left: 22px; display: grid; gap: 6px; }
+  b { color: var(--fg); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .links a { color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 17px; }
+  .links a:hover { border-color: var(--accent); }
+  code { font-family: Consolas, monospace; font-size: 16px; color: #8fb3d1; }
+  footer { margin-top: 40px; font-size: 14px; color: #6f7c88; }
+</style>
+</head>
+<body>
+<main>
+  <figure><img src="cover.png" width="1600" height="1200" alt="Бот ТТН Нової Пошти: розбір тексту клієнта, пошук відділення в довіднику НП, реєстр"></figure>
+  <figure><img src="registry.png" width="1600" height="1200" alt="Excel-реєстр відправлень, який бот вивантажує командою /registry">
+    <figcaption>Реєстр згенеровано справжнім кодом бота; дані отримувачів вигадані.</figcaption></figure>
+
+  <h2>Що робить бот</h2>
+  <ul>
+    <li><b>Розбирає довільний текст</b> від клієнта: ПІБ, «Місто №відділення», телефон (нормалізує в <code>380XXXXXXXXX</code>), вагу, оціночну вартість — у будь-якому порядку.</li>
+    <li><b>Перевіряє повноту</b> і пише, чого саме бракує.</li>
+    <li><b>Працює з API Нової Пошти</b>: <code>getCities</code> → CityRef, <code>getWarehouses</code> → WarehouseRef, <code>getDocumentPrice</code> — орієнтовна ціна доставки.</li>
+    <li><b>Веде реєстр</b> відправлень і вивантажує його в Excel командою <code>/registry</code>.</li>
+    <li>Два режими без зміни коду: демо-довідник (без ключа НП) і живий API.</li>
+  </ul>
+
+  <h2>Чесно про обсяг демо</h2>
+  <p>Це демонстраційна версія під конкретне ТЗ. Найскладніша частина — розбір тексту й резолв адрес через API НП — зроблена. Створення реальної накладної (<code>InternetDocument.save</code>) винесено в окремий крок: для нього потрібні дані відправника з кабінету НП, тож у демо воно вимкнене, а номери ТТН демонстраційні.</p>
+
+  <h2>Стек</h2>
+  <p>Python 3.12 · aiogram 3 · aiohttp · openpyxl · Docker · Fly.io (long-polling, без вебхука).</p>
+
+  <div class="links">
+    <a href="https://github.com/ZIm1K/TTN_Bot">Код на GitHub</a>
+    <a href="https://freelancehunt.com/freelancer/ZImK.html">Профіль на Freelancehunt</a>
+  </div>
+  <footer>Олександр Зимін · full-stack розробник, Telegram-боти й автоматизація</footer>
+</main>
+</body>
+</html>

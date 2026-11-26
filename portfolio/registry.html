@@ -1,0 +1,20 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0} html,body{width:1600px;height:1200px}
+body{display:flex;flex-direction:column;justify-content:center;font-family:"Segoe UI",system-ui,sans-serif;background:#0f1419;color:#e8edf2;padding:90px 80px}
+.tag{font-size:22px;color:#ff6a3d;font-weight:600} h1{font-size:54px;margin:18px 0 14px}
+p{font-size:25px;color:#aab6c2;line-height:1.45;max-width:1300px;margin-bottom:46px}
+.sheet{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.title{background:#f3f3f3;color:#333;font-size:20px;padding:12px 20px;border-bottom:1px solid #d9d9d9;font-family:Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-family:Calibri,"Segoe UI",sans-serif}
+th{background:#1F6F43;color:#fff;font-size:21px;padding:14px 12px;text-align:center;border:1px solid #17573a}
+td{color:#111;font-size:21px;padding:13px 12px;border:1px solid #d4d4d4;text-align:center}
+td:nth-child(3){text-align:left}
+.foot{margin-top:40px;font-size:22px;color:#7d8a96;line-height:1.5}
+.foot b{color:#dfe6ec}
+</style></head><body>
+<div class="tag">● Реєстр відправлень · /registry</div>
+<h1>Excel-реєстр, який бот віддає однією командою</h1>
+<p>Кожна оброблена посилка потрапляє в реєстр: ТТН, отримувач, місто, відділення, нормалізований телефон, вага й оціночна вартість. Команда /registry вивантажує .xlsx (openpyxl), /clear очищає.</p>
+<div class="sheet"><div class="title">registry.xlsx — аркуш «Реєстр ТТН»</div><table><tr><th>№</th><th>ТТН</th><th>Отримувач</th><th>Місто</th><th>Відділення</th><th>Телефон</th><th>Вага, кг</th><th>Оцін. вартість</th><th>Створено</th></tr><tr><td>1</td><td>DEMO-44482</td><td>Шевченко Тарас</td><td>Київ</td><td>23</td><td>380501234567</td><td>10</td><td>2000</td><td>2026-11-26 10:09</td></tr><tr><td>2</td><td>DEMO-40131</td><td>Коваленко Олена Петрівна</td><td>Львів</td><td>5</td><td>380671234567</td><td>3.5</td><td>1500</td><td>2026-11-26 10:09</td></tr></table></div>
+<div class="foot"><b>Під капотом:</b> парсер на регулярних виразах (ПІБ, «Місто №», телефон → 380XXXXXXXXX, вага, вартість) · API НП getCities / getWarehouses / getDocumentPrice · створення ТТН (InternetDocument.save) — окремий етап, у демо вимкнено.<br>Файл згенеровано справжнім кодом бота; дані отримувачів вигадані.</div>
+</body></html>

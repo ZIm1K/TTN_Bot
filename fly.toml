@@ -1,0 +1,16 @@
+# Fly.io — безкоштовний always-on хостинг для бота (long-polling).
+# Заміни app на своє унікальне ім'я. Деплой: fly launch --no-deploy && fly deploy
+app = "np-ttn-bot"
+primary_region = "waw"   # Варшава — найближче до України
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Бот на long-polling не приймає HTTP -> сервіс без портів.
+# Тримаємо 1 інстанс постійно ввімкненим.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+[processes]
+  app = "python bot.py"
